@@ -29,19 +29,30 @@ v0.3.0 — diagnosis implemented:
 
 ```bash
 pip install -e .
-llm-lens diagnose http://localhost:8000/metrics        # direct scrape
-llm-lens diagnose http://prometheus:9090 -m qwen-7b    # Prometheus
-llm-lens diagnose http://localhost:8000/metrics -o json
-llm-lens diagnose http://localhost:8000/metrics --save -w   # watch + history
+llm-lens diagnose http://localhost:8000/metrics             # single server
 llm-lens diagnose -T http://gpu1:8000/metrics,http://gpu2:8000/metrics   # multi-replica, no Prometheus
+llm-lens diagnose http://localhost:8000/metrics -o json     # machine-readable
+llm-lens diagnose http://localhost:8000/metrics --save -w   # watch + history
 ```
 
 Scrape mode is self-sufficient: the previous raw snapshot is cached in
 `~/.local/share/llm-lens/snapshots.json` (override with `LLM_LENS_STATE`), so
 counters and histogram buckets become **window deltas** between runs. The first
 run for a target set reports lifetime semantics (`window=lifetime`) until a
-baseline exists. Prometheus remains optional — use it when you want arbitrary
-`--since` history, service discovery, or shared cross-team data.
+baseline exists.
+
+### Optional: Prometheus as a source
+
+Only needed when you want something scrape mode cannot provide:
+
+```bash
+llm-lens diagnose http://prometheus:9090 -m qwen-7b -s 1h   # arbitrary look-back window
+```
+
+Use it when the vLLM hosts are not reachable directly, when you rely on
+Prometheus service discovery / long-range history, or when dashboards already
+share one Prometheus. Otherwise `--targets` plus the local snapshot cache is the
+simpler path.
 
 Thresholds come from `llm-lens.toml` (or `--config`), mirroring vllm-doctor's `[rules.*]` sections.
 

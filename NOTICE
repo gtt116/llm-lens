@@ -1,0 +1,7 @@
+llm-lens
+Copyright (c) 2026 gtt
+
+This product includes diagnostic rule semantics derived from
+vllm-doctor (https://github.com/vllm-doctor/vllm-doctor),
+Copyright the vllm-doctor contributors, licensed under the
+Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).

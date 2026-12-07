@@ -48,6 +48,15 @@ llm-lens diagnose http://localhost:8000/metrics -o json
 
 All thresholds are configurable; attribution follows a fixed priority tree so overlapping symptoms resolve to one primary bottleneck.
 
+## Acknowledgements
+
+This project is inspired by and derives its diagnostic rule semantics from
+[vllm-doctor](https://github.com/vllm-doctor/vllm-doctor) (Apache-2.0), the
+Rust CLI that pioneered metric-based vLLM bottleneck diagnosis. The 10 rules,
+thresholds, confidence ladders, and attribution tree in llm-lens are a Python
+re-implementation aligned with its behavior — extended with in-process
+histogram quantiles so scrape mode works without Prometheus.
+
 ## License
 
 MIT

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-lens"
+version = "0.1.0"
+description = "Diagnose why your vLLM server is slow — rule-based bottleneck analysis from /metrics or Prometheus"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "gtt" }]
+dependencies = [
+  "prometheus-client>=0.20",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+llm-lens = "llm_lens.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["llm_lens*"]

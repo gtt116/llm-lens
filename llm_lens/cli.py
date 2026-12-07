@@ -13,7 +13,7 @@ from .assess import assess, health_of
 from .config import load_config
 from .history import get_run, list_runs, save
 from .models import Diagnosis
-from .providers import collect
+from .providers import collect, collect_targets
 from .render import to_dict, to_json, to_text
 from .rules import run_all
 
@@ -26,7 +26,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     diag = sub.add_parser("diagnose", help="diagnose a vLLM /metrics or Prometheus endpoint")
-    diag.add_argument("url", help="vLLM /metrics URL or Prometheus base URL")
+    diag.add_argument("url", nargs="?", help="vLLM /metrics URL or Prometheus base URL")
+    diag.add_argument("-T", "--targets", help="comma-separated /metrics URLs (one per replica, scrape mode)")
     diag.add_argument("-s", "--since", default="now", help="Prometheus window, e.g. 30m (now = 5m)")
     diag.add_argument("-m", "--model", help="filter by model_name label")
     diag.add_argument("-o", "--output", choices=("text", "json"), default="text")
@@ -46,7 +47,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def _diagnose_once(args, cfg) -> Diagnosis:
-    snapshot = collect(args.url, args.since, args.model, args.timeout)
+    if args.targets:
+        urls = [u.strip() for u in args.targets.split(",") if u.strip()]
+        snapshot = collect_targets(urls, args.model, args.timeout)
+    else:
+        snapshot = collect(args.url, args.since, args.model, args.timeout)
     checks = run_all(snapshot, cfg)
     health = health_of(checks)
     assessment = assess(checks, health, snapshot.running, snapshot.waiting)
@@ -107,6 +112,9 @@ def _run_history(args) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command == "diagnose" and not args.url and not args.targets:
+        print("llm-lens: provide a URL or --targets", file=sys.stderr)
+        return 2
     try:
         if args.command == "diagnose":
             return _run_diagnose(args)

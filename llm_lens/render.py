@@ -19,6 +19,7 @@ def to_dict(diag: Diagnosis) -> dict[str, Any]:
         "target": diag.target,
         "mode": diag.mode,
         "since": diag.since,
+        "window": diag.snapshot.window,
         "health": diag.health.value,
         "likely_bottleneck": {
             "kind": diag.assessment.kind.value,
@@ -63,7 +64,7 @@ def to_json(diag: Diagnosis) -> str:
 
 def to_text(diag: Diagnosis) -> str:
     lines = [
-        f"llm-lens · Health: {diag.health.value.upper()} · mode={diag.mode} · window={diag.since}",
+        f"llm-lens · Health: {diag.health.value.upper()} · mode={diag.mode} · window={diag.snapshot.window or diag.since}",
         "─" * 72,
         "",
         f"Likely bottleneck: {diag.assessment.kind.value.replace('_', ' ')} "

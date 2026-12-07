@@ -12,7 +12,7 @@ It is not a dashboard and not a benchmark runner. Dashboards show numbers; load 
 
 ## Status
 
-v0.2.0 — diagnosis implemented:
+v0.3.0 — diagnosis implemented:
 
 - [x] Dual input: direct `/metrics` scrape and Prometheus query API (auto-detected)
 - [x] 10 built-in rules with configurable thresholds (TOML)
@@ -21,6 +21,8 @@ v0.2.0 — diagnosis implemented:
 - [x] Text and JSON output
 - [x] Local SQLite history (`--save`, `history list/show`)
 - [x] Watch mode with change-triggered history writes
+- [x] Local window deltas: counters and histogram buckets are differenced against a cached snapshot — no Prometheus needed
+- [x] Multi-target scrape (`--targets`) with per-target replica dimension
 - [ ] Health/readiness/metrics self-exposition (`--listen`)
 
 ## Quickstart
@@ -31,7 +33,15 @@ llm-lens diagnose http://localhost:8000/metrics        # direct scrape
 llm-lens diagnose http://prometheus:9090 -m qwen-7b    # Prometheus
 llm-lens diagnose http://localhost:8000/metrics -o json
 llm-lens diagnose http://localhost:8000/metrics --save -w   # watch + history
+llm-lens diagnose -T http://gpu1:8000/metrics,http://gpu2:8000/metrics   # multi-replica, no Prometheus
 ```
+
+Scrape mode is self-sufficient: the previous raw snapshot is cached in
+`~/.local/share/llm-lens/snapshots.json` (override with `LLM_LENS_STATE`), so
+counters and histogram buckets become **window deltas** between runs. The first
+run for a target set reports lifetime semantics (`window=lifetime`) until a
+baseline exists. Prometheus remains optional — use it when you want arbitrary
+`--since` history, service discovery, or shared cross-team data.
 
 Thresholds come from `llm-lens.toml` (or `--config`), mirroring vllm-doctor's `[rules.*]` sections.
 

@@ -60,10 +60,23 @@ class Assessment:
 
 
 @dataclass
+class RawMetrics:
+    """Unprocessed scrape values; counters/buckets are cumulative."""
+
+    mode: str = "scrape"
+    ts: float = 0.0
+    gauges: dict[str, float] = field(default_factory=dict)
+    counters: dict[str, float] = field(default_factory=dict)
+    buckets: dict[str, list[tuple[float, float]]] = field(default_factory=dict)
+    series: list[tuple[dict[str, str], float]] = field(default_factory=list)
+
+
+@dataclass
 class Snapshot:
     """Normalized metrics for one diagnosis run."""
 
     mode: str = "unknown"  # "scrape" | "prometheus"
+    window: str = ""  # e.g. "delta 42s" / "lifetime" / "5m (prometheus)"
     running: Optional[float] = None
     waiting: Optional[float] = None
     kv_cache: Optional[float] = None

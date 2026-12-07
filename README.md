@@ -12,24 +12,28 @@ It is not a dashboard and not a benchmark runner. Dashboards show numbers; load 
 
 ## Status
 
-Scaffold (v0.1.0). Roadmap:
+v0.2.0 — diagnosis implemented:
 
-- [ ] Dual input: direct `/metrics` scrape and Prometheus query API (auto-detected)
-- [ ] 10 built-in rules with configurable thresholds (TOML)
-- [ ] Attribution tree (error → replica imbalance → KV cache → queue → TTFT shape → TPOT)
-- [ ] Histogram quantiles in scrape mode (`prometheus_client` parser), no Prometheus required
-- [ ] Text and JSON output
-- [ ] Local SQLite history (`--save`, `history list/show`)
-- [ ] Watch mode with health/readiness/metrics self-exposition
+- [x] Dual input: direct `/metrics` scrape and Prometheus query API (auto-detected)
+- [x] 10 built-in rules with configurable thresholds (TOML)
+- [x] Attribution tree (error → replica imbalance → KV cache → queue → TTFT shape → TPOT)
+- [x] Histogram quantiles in scrape mode (`prometheus_client` parser), no Prometheus required
+- [x] Text and JSON output
+- [x] Local SQLite history (`--save`, `history list/show`)
+- [x] Watch mode with change-triggered history writes
+- [ ] Health/readiness/metrics self-exposition (`--listen`)
 
-## Quickstart (planned)
+## Quickstart
 
 ```bash
 pip install -e .
 llm-lens diagnose http://localhost:8000/metrics        # direct scrape
 llm-lens diagnose http://prometheus:9090 -m qwen-7b    # Prometheus
 llm-lens diagnose http://localhost:8000/metrics -o json
+llm-lens diagnose http://localhost:8000/metrics --save -w   # watch + history
 ```
+
+Thresholds come from `llm-lens.toml` (or `--config`), mirroring vllm-doctor's `[rules.*]` sections.
 
 ## Rules
 

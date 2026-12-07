@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llm-lens"
-version = "0.1.0"
+version = "0.2.0"
 description = "Diagnose why your vLLM server is slow — rule-based bottleneck analysis from /metrics or Prometheus"
 readme = "README.md"
 requires-python = ">=3.10"

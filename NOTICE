@@ -1,7 +1,10 @@
 llm-lens
 Copyright (c) 2026 gtt
 
-This product includes diagnostic rule semantics derived from
+llm-lens is distributed under the MIT License (see LICENSE).
+
+The diagnostic rule semantics in this project are derived from
 vllm-doctor (https://github.com/vllm-doctor/vllm-doctor),
 Copyright the vllm-doctor contributors, licensed under the
-Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+Apache License, Version 2.0. A copy of that license is provided in
+LICENSES/Apache-2.0.txt.

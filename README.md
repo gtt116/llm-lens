@@ -50,7 +50,7 @@ All thresholds are configurable; attribution follows a fixed priority tree so ov
 
 ## Acknowledgements
 
-Diagnostic rule semantics are derived from [vllm-doctor](https://github.com/vllm-doctor/vllm-doctor) (Apache-2.0).
+Diagnostic rule semantics are derived from [vllm-doctor](https://github.com/vllm-doctor/vllm-doctor) (Apache-2.0; license copy in `LICENSES/Apache-2.0.txt`).
 
 ## License
 
